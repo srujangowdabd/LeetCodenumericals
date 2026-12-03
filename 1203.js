@@ -1,10 +1,4 @@
-/**
- * @param {number} n
- * @param {number} m
- * @param {number[]} group
- * @param {number[][]} beforeItems
- * @return {number[]}
- */
+
 var sortItems = function(n, m, group, beforeItems) {
     // 1. Give ungrouped items (-1) their own unique group IDs
     let nextGroupId = m;
@@ -72,7 +66,6 @@ var sortItems = function(n, m, group, beforeItems) {
     const sortedGroups = topoSort(nextGroupId, groupAdj, groupInDegree);
     if (sortedGroups.length === 0) return [];
 
-    // 3. Bucket sorted items by their group ID
     const groupToItems = new Map();
     for (const item of sortedItems) {
         const g = group[item];
@@ -82,7 +75,7 @@ var sortItems = function(n, m, group, beforeItems) {
         groupToItems.get(g).push(item);
     }
 
-    // 4. Concatenate items following the sorted group order
+   
     const result = [];
     for (const g of sortedGroups) {
         const itemsInGroup = groupToItems.get(g);
